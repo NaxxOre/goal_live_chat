@@ -4,12 +4,18 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation'; // For programmatic navigation
 
 export default function HomePage() {
+  const [username, setUsername] = useState(localStorage.getItem('username') || '');
   const [roomName, setRoomName] = useState('');
   const router = useRouter();
 
+  const handleUsernameChange = (e) => {
+    setUsername(e.target.value);
+  };
+
   const handleCreateRoom = (e) => {
     e.preventDefault();
-    if (roomName.trim()) {
+    if (username.trim() && roomName.trim()) {
+      localStorage.setItem('username', username); // Save the username to localStorage
       const formattedRoomName = roomName.trim().replace(/\s+/g, '-'); // Replace spaces with hyphens
       router.push(`/${formattedRoomName}`);
     }
@@ -18,6 +24,26 @@ export default function HomePage() {
   return (
     <div style={{ padding: '20px', textAlign: 'center' }}>
       <h1>Create a Chat Room</h1>
+      
+      {/* Username input field */}
+      <div style={{ marginBottom: '20px' }}>
+        <input
+          type="text"
+          value={username}
+          onChange={handleUsernameChange}
+          placeholder="Enter your username"
+          style={{
+            padding: '10px',
+            fontSize: '16px',
+            borderRadius: '5px',
+            border: '1px solid #ccc',
+            width: '300px',
+            marginRight: '10px',
+          }}
+        />
+      </div>
+
+      {/* Room creation form */}
       <form onSubmit={handleCreateRoom} style={{ marginTop: '20px' }}>
         <input
           type="text"
